@@ -1,12 +1,17 @@
 package com.fezor.todo.domain;
 
 import jakarta.persistence.*;
-
+import lombok.*;
 import java.time.Instant;
 import java.util.UUID;
 
 @Entity
 @Table(name = "tasks")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Task {
 
     public enum Status {OPEN, DONE, ARCHIVED}
@@ -36,45 +41,5 @@ public class Task {
     @PrePersist
     public void prePersist() {
         if (createdAt == null) createdAt = Instant.now();
-    }
-
-    public UUID getId() {
-        return id;
-    }
-
-    public Instant getCreatedAt() {
-        return createdAt;
-    }
-
-    public Status getStatus() {
-        return status;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public void setStatus(Status status) {
-        this.status = status;
-    }
-
-    public User getUser() {
-        return user;
-    }
-
-    public void setUser(User user) {
-        this.user = user;
     }
 }
